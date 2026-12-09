@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120b2e">
+  <meta name="description" content="Rutinas cortas de ejercicio en casa para mamás y papás con poco tiempo.">
+  <title>Ratito · Ejercicio en casa</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<main id="app">
+
+  <!-- ── Inicio ─────────────────────────────────────────── -->
+  <section id="view-home" class="view">
+    <header class="hero">
+      <h1 class="logo">RATITO<span class="blink">_</span></h1>
+      <p id="greeting" class="muted"></p>
+    </header>
+
+    <div class="panel player">
+      <div class="avatar" aria-hidden="true">🦸</div>
+      <div class="player-info">
+        <div class="player-top">
+          <span class="lvl">NV. <b id="player-level">1</b></span>
+          <span id="player-title" class="player-title"></span>
+        </div>
+        <div class="bar xp" aria-hidden="true"><div id="xp-fill"></div></div>
+        <small id="xp-text" class="muted"></small>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="panel stat"><small>🔥 RACHA</small><strong id="stat-streak">0</strong><small>días</small></div>
+      <div class="panel stat"><small>🎯 MISIÓN</small><strong id="stat-week">0/3</strong><small>semanal</small></div>
+      <div class="panel stat"><small>⏱ TIEMPO</small><strong id="stat-total">0</strong><small>minutos</small></div>
+    </div>
+
+    <h2>⏱ Duración</h2>
+    <div class="chips" data-key="minutes"></div>
+
+    <h2>★ Dificultad</h2>
+    <div class="chips" data-key="level"></div>
+
+    <h2>🎯 Zona</h2>
+    <div class="chips" data-key="focus"></div>
+
+    <h2>⚙ Modificadores</h2>
+    <label class="toggle">
+      <input type="checkbox" data-key="quiet">
+      <span><b>🤫 Modo sigilo</b><small>Sin saltos: el bebé duerme o hay vecinos abajo</small></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" data-key="kids">
+      <span><b>👧 Modo cooperativo</b><small>Juega con tus hijos: ejercicios para hacer juntos</small></span>
+    </label>
+    <label class="toggle">
+      <input type="checkbox" data-key="voice">
+      <span><b>🔊 Narrador</b><small>Indicaciones por voz para no ver la pantalla</small></span>
+    </label>
+
+    <button class="btn primary big pulse" id="btn-preview">▶ Nueva partida</button>
+
+    <details class="settings">
+      <summary>🎯 Misión semanal</summary>
+      <div class="chips" data-key="weeklyGoal"></div>
+    </details>
+
+    <section class="history">
+      <h2>📜 Partidas anteriores</h2>
+      <ul id="history-list"></ul>
+      <p id="history-empty" class="muted">Aún no hay partidas. ¡Presiona Nueva partida!</p>
+    </section>
+  </section>
+
+  <!-- ── Vista previa (misión) ──────────────────────────── -->
+  <section id="view-preview" class="view" hidden>
+    <button class="btn link" data-go="home">◀ Volver</button>
+    <p class="kicker">Misión</p>
+    <h2 id="preview-title" class="title"></h2>
+    <p id="preview-meta" class="muted"></p>
+    <p id="preview-reward" class="reward"></p>
+    <div id="preview-blocks"></div>
+    <div class="row sticky-actions">
+      <button class="btn" id="btn-shuffle">🔀 Otra</button>
+      <button class="btn primary pulse" id="btn-start">▶ ¡Jugar!</button>
+    </div>
+  </section>
+
+  <!-- ── Sesión en curso ────────────────────────────────── -->
+  <section id="view-session" class="view session" hidden>
+    <div class="hud">
+      <span id="s-score" class="hud-item"></span>
+      <div class="bar progress" aria-hidden="true"><div id="progress-fill"></div></div>
+    </div>
+    <p id="s-phase" class="phase"></p>
+    <div id="s-emoji" class="emoji" aria-hidden="true"></div>
+    <h2 id="s-name" class="ex-name"></h2>
+    <div class="ring">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <span id="s-time" class="time" aria-live="off">0</span>
+    </div>
+    <p id="s-tip" class="tip"></p>
+    <p id="s-kidtip" class="kidtip" hidden></p>
+    <p id="s-next" class="next"></p>
+    <div class="controls">
+      <button class="btn round" id="btn-prev" aria-label="Anterior">⏮</button>
+      <button class="btn round primary xl" id="btn-pause" aria-label="Pausa">⏸</button>
+      <button class="btn round" id="btn-skip" aria-label="Siguiente">⏭</button>
+    </div>
+    <button class="btn link danger" id="btn-stop">✖ Abandonar partida</button>
+  </section>
+
+  <!-- ── Fin ────────────────────────────────────────────── -->
+  <section id="view-done" class="view done" hidden>
+    <div class="emoji big bounce" aria-hidden="true">🏆</div>
+    <h2 id="done-title" class="title"></h2>
+    <p id="done-xp" class="xp-gain"></p>
+    <p id="done-levelup" class="levelup" hidden></p>
+    <div class="panel">
+      <p id="done-summary"></p>
+      <div class="bar xp" aria-hidden="true"><div id="done-xp-fill"></div></div>
+      <small id="done-xp-text" class="muted"></small>
+    </div>
+    <p id="done-streak" class="streak-msg"></p>
+    <button class="btn primary big" data-go="home">▶ Continuar</button>
+  </section>
+
+</main>
+<script src="exercises.js"></script>
+<script src="workout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

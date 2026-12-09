@@ -1,0 +1,15 @@
+{
+  "name": "Ratito · Ejercicio en casa",
+  "short_name": "Ratito",
+  "description": "Rutinas cortas de ejercicio en casa para mamás y papás con poco tiempo.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120b2e",
+  "theme_color": "#120b2e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
