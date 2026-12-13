@@ -29,6 +29,7 @@ npm test           # pruebas de la lógica de rutinas
 | Archivo | Qué hace |
 |---|---|
 | `exercises.js` | Catálogo de ejercicios (nivel, categoría, silencioso, apto para niños, tips) |
+| `animations.js` | Animación de cada ejercicio (figura en SVG con poses clave que se interpolan) |
 | `workout.js` | Lógica pura: genera rutinas y calcula racha y metas (se prueba con Node) |
 | `app.js` | Interfaz, temporizador, voz, sonido y almacenamiento |
 | `index.html`, `styles.css` | Vistas: inicio, vista previa, sesión y fin |

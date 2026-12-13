@@ -175,9 +175,25 @@ h2 { font-size: .95rem; margin: 26px 0 10px; color: var(--yellow); text-shadow: 
   background: var(--panel); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); padding: 12px;
 }
 .block li .e {
-  font-size: 1.5rem; line-height: 1; width: 42px; height: 42px; flex: none;
+  font-size: 1.5rem; line-height: 1; width: 92px; aspect-ratio: 160 / 124; flex: none;
   display: grid; place-items: center; background: var(--bg); border: 2px solid var(--ink);
 }
+
+/* ── Animaciones de ejercicios ───────────────── */
+.ex-anim { display: block; width: 100%; height: auto; color: var(--phase); }
+.ex-anim .limb { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.ex-anim .far { opacity: .45; }
+.ex-anim .head { fill: currentColor; }
+.ex-anim .eye { fill: var(--ink); }
+.ex-anim .fig { filter: drop-shadow(0 0 3px currentColor); }
+.ex-anim .floor { stroke: var(--muted); stroke-width: 2; stroke-dasharray: 4 3; opacity: .6; }
+.ex-anim .prop { fill: rgba(169, 159, 214, .18); stroke: var(--muted); stroke-width: 1.5; }
+.ex-anim .prop-mat { fill: rgba(63, 214, 255, .07); stroke-dasharray: 4 3; }
+.anim-stage {
+  width: min(84vw, 300px); margin: 6px auto 0;
+  background: rgba(0, 0, 0, .28); border: 3px solid var(--ink); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .06);
+}
+.anim-stage .emoji { padding: 20px 0; }
 .block li p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
 .sticky-actions {
   position: sticky; bottom: 0; padding: 16px 0 max(10px, env(safe-area-inset-bottom));
@@ -208,7 +224,7 @@ h2 { font-size: .95rem; margin: 26px 0 10px; color: var(--yellow); text-shadow: 
 .emoji.big { font-size: 5rem; margin-top: 30px; }
 .ex-name { font-size: 1.4rem; margin: 6px 0 12px; color: var(--text); text-shadow: 3px 3px 0 var(--ink); }
 
-.ring { position: relative; width: min(62vw, 240px); aspect-ratio: 1; margin: 0 auto; }
+.ring { position: relative; width: min(46vw, 180px); aspect-ratio: 1; margin: 0 auto; }
 .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .ring circle { fill: none; stroke-width: 10; }
 .ring-bg { stroke: var(--ink); }
@@ -220,7 +236,7 @@ h2 { font-size: .95rem; margin: 26px 0 10px; color: var(--yellow); text-shadow: 
 }
 .time {
   position: absolute; inset: 0; display: grid; place-items: center;
-  font-size: clamp(3rem, 16vw, 4.6rem); font-weight: 900; font-variant-numeric: tabular-nums;
+  font-size: clamp(2.4rem, 12vw, 3.6rem); font-weight: 900; font-variant-numeric: tabular-nums;
   color: var(--phase); text-shadow: 4px 4px 0 var(--ink);
 }
 .tip { color: var(--muted); max-width: 40ch; margin: 16px auto 6px; min-height: 3em; }

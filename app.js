@@ -131,7 +131,7 @@ function renderPreview() {
     for (const ex of items) {
       const li = document.createElement('li');
       li.innerHTML = '<span class="e"></span><div><b></b><p></p></div>';
-      li.querySelector('.e').textContent = ex.emoji;
+      li.querySelector('.e').append(ExerciseAnim.create(ex.id, `Cómo hacer: ${ex.name}`) || ex.emoji);
       li.querySelector('b').textContent = ex.name;
       li.querySelector('p').textContent = opts.kids && ex.kidTip ? `${ex.tip} 👧 ${ex.kidTip}` : ex.tip;
       ol.append(li);
@@ -258,7 +258,7 @@ function renderStep() {
   if (st.kind === 'work') phase += ` · vuelta ${st.round} de ${workout.rounds}`;
   $('#s-phase').textContent = phase;
   $('#s-score').textContent = `Series ${countWorkUntil(session.idx)}/${workout.workSets}`;
-  $('#s-emoji').textContent = st.kind === 'rest' ? '😮‍💨' : showEx?.emoji || '';
+  showAnim(showEx); // en el descanso se ve la demostración del siguiente ejercicio
   $('#s-name').textContent = st.kind === 'rest' ? 'Descansa' : showEx?.name || '';
   $('#s-tip').textContent = st.kind === 'rest' ? `Sigue: ${st.next.emoji} ${st.next.name}` : showEx?.tip || '';
   const kidTip = kids && st.kind !== 'rest' ? showEx?.kidTip : '';
@@ -268,6 +268,18 @@ function renderStep() {
   $('#btn-prev').disabled = session.idx === 0;
   updatePauseButton();
   updateClock();
+}
+
+// Muestra la animación del ejercicio; si es el mismo que ya se ve, la deja correr sin reiniciarla.
+let currentAnim = { id: null, svg: null };
+function showAnim(ex) {
+  if (!(ex && currentAnim.id === ex.id && currentAnim.svg?.isConnected)) {
+    const svg = ex ? ExerciseAnim.create(ex.id, `Cómo hacer: ${ex.name}`) : null;
+    const fallback = Object.assign(document.createElement('div'), { className: 'emoji', textContent: ex?.emoji || '' });
+    $('#s-anim').replaceChildren(svg || fallback);
+    currentAnim = { id: ex?.id ?? null, svg };
+  }
+  ExerciseAnim.setPaused(currentAnim.svg, session.paused);
 }
 
 function updateClock() {
@@ -322,6 +334,7 @@ function togglePause() {
     session.paused = true;
     speechSynthesis?.cancel();
   }
+  ExerciseAnim.setPaused(currentAnim.svg, session.paused);
   updatePauseButton();
   updateClock();
 }
